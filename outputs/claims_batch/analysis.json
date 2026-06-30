@@ -1,0 +1,62 @@
+{
+  "project_name": "claims_batch",
+  "components": [
+    {
+      "name": "CLAIMB01.nsp",
+      "kind": "Program",
+      "description": "Synthetic Natural-like batch program for public demo use only."
+    },
+    {
+      "name": "CLAIMVAL.nss",
+      "kind": "Subprogram",
+      "description": "Synthetic validation subprogram for public demo use only."
+    },
+    {
+      "name": "CLAIMHDR.nsd",
+      "kind": "Data definition",
+      "description": "Synthetic DDM-style field definition for public demo use only."
+    }
+  ],
+  "calls": [
+    {
+      "caller": "CLAIMB01",
+      "callee": "CLAIMVAL"
+    }
+  ],
+  "data_access": [
+    {
+      "program": "CLAIMB01",
+      "operation": "READ",
+      "target": "CLAIMHDR-VIEW"
+    },
+    {
+      "program": "CLAIMB01",
+      "operation": "UPDATE",
+      "target": "CLAIMHDR-VIEW"
+    }
+  ],
+  "business_rules": [
+    {
+      "program": "CLAIMB01",
+      "condition": "IF CLAIM-STATUS = 'P'",
+      "action": "MOVE 'R' TO CLAIM-STATUS"
+    },
+    {
+      "program": "CLAIMVAL",
+      "condition": "IF CLAIM-AMOUNT > 10000",
+      "action": "ESCAPE ROUTINE"
+    }
+  ],
+  "risks": [
+    {
+      "program": "CLAIMB01",
+      "risk": "Hard-coded business value",
+      "detail": "IF CLAIM-STATUS = 'P'"
+    },
+    {
+      "program": "CLAIMVAL",
+      "risk": "Hard-coded business value",
+      "detail": "IF CLAIM-AMOUNT > 10000"
+    }
+  ]
+}

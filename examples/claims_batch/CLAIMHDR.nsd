@@ -1,0 +1,4 @@
+* Synthetic DDM-style field definition for public demo use only.
+01 CLAIM-ID      A 10 DESCRIPTOR
+01 CLAIM-STATUS  A 1
+01 CLAIM-AMOUNT  N 9.2

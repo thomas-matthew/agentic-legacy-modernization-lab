@@ -1,0 +1,13 @@
+[project]
+name = "agentic-legacy-modernization-lab"
+version = "0.1.0"
+description = "Synthetic, public-safe examples for AI-assisted legacy modernization workflows."
+requires-python = ">=3.11"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
